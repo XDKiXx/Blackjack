@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Casino-grade Blackjack with multiple variants: Classic, Spanish 21, Pontoon, European, and Atlantic City. Play with premium dark-mode aesthetics.">
+    <title>Blackjack Royal - Premium Casino Experience</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/cards.css">
+    <link rel="stylesheet" href="styles/assets.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🃏</text></svg>">
+</head>
+
+<body>
+    <!-- ==========================================
+         LOBBY SCREEN
+         ========================================== -->
+    <div id="lobbyScreen" class="screen active">
+        <div class="lobby-content">
+            <h1 class="lobby-title">Blackjack Royal</h1>
+            <p class="lobby-subtitle">Premium Casino Experience</p>
+
+            <!-- Variant Selection -->
+            <div class="variant-grid" id="variantGrid">
+                <!-- Variants will be populated by JavaScript -->
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="settings-panel">
+                <h3 class="settings-title">Game Settings</h3>
+
+                <div class="setting-row">
+                    <span class="setting-label">Starting Chips</span>
+                    <span class="setting-value" id="bankrollValue">$1,000</span>
+                </div>
+                <div class="setting-row">
+                    <input type="range" id="bankrollSlider" min="100" max="100000" step="100" value="1000">
+                </div>
+
+                <div class="setting-row">
+                    <span class="setting-label">Table Minimum</span>
+                    <span class="setting-value" id="minBetValue">$5</span>
+                </div>
+                <div class="setting-row">
+                    <input type="range" id="minBetSlider" min="1" max="100" step="1" value="5">
+                </div>
+
+                <div class="setting-row">
+                    <span class="setting-label">Sound Effects</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn-play" id="btnPlay">
+                <span>Play Now</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         GAME SCREEN
+         ========================================== -->
+    <div id="gameScreen" class="screen">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="game-info">
+                <span class="variant-badge" id="variantBadge">Classic</span>
+                <div class="bankroll-display">
+                    <span class="bankroll-label">Balance</span>
+                    <span class="bankroll-amount" id="bankrollDisplay">$1,000</span>
+                </div>
+            </div>
+            <div class="top-actions">
+                <button class="btn-icon" id="btnSound" title="Toggle Sound">
+                    🔊
+                </button>
+                <button class="btn-icon" id="btnStats" title="Statistics">
+                    📊
+                </button>
+                <button class="btn-icon" id="btnHelp" title="Help">
+                    ❓
+                </button>
+                <button class="btn-icon" id="btnMenu" title="Back to Menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Table Area -->
+        <div class="table-area">
+            <!-- Dealer Section -->
+            <div class="dealer-section">
+                <div class="dealer-label">Dealer</div>
+                <div class="dealer-hand" id="dealerHand">
+                    <!-- Cards will be added here -->
+                </div>
+                <div class="dealer-value" id="dealerValue">-</div>
+            </div>
+
+            <!-- Betting Area -->
+            <div class="betting-area" id="bettingArea">
+                <div class="bet-circle" id="betCircle">
+                    <span class="bet-amount" id="currentBet">$0</span>
+                    <span class="bet-label">BET</span>
+                </div>
+
+                <div class="side-bets-area" id="sideBetsArea">
+                    <div class="side-bet-circle" id="perfectPairsBet" data-type="perfectPairs">
+                        <span>Perfect</span>
+                        <span>Pairs</span>
+                    </div>
+                    <div class="side-bet-circle" id="twentyOnePlusBet" data-type="21+3">
+                        <span>21+3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Section -->
+            <div class="player-section">
+                <div class="player-hands-container" id="playerHandsContainer">
+                    <div class="player-hand-wrapper active" id="playerHandWrapper0">
+                        <div class="player-hand" id="playerHand0">
+                            <!-- Cards will be added here -->
+                        </div>
+                        <div class="hand-info">
+                            <span class="hand-value" id="playerValue0">-</span>
+                            <span class="hand-bet" id="playerBet0"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="controls-wrapper">
+                <!-- Chip Tray (visible during betting) -->
+                <div class="chip-tray" id="chipTray">
+                    <div class="chip chip-1" data-value="1">$1</div>
+                    <div class="chip chip-5" data-value="5">$5</div>
+                    <div class="chip chip-25" data-value="25">$25</div>
+                    <div class="chip chip-100" data-value="100">$100</div>
+                    <div class="chip chip-500" data-value="500">$500</div>
+                </div>
+
+                <!-- Betting Actions -->
+                <div class="bet-controls" id="betControls">
+                    <button class="btn-secondary" id="btnClear">Clear</button>
+                    <button class="btn-secondary" id="btnRebet">Rebet</button>
+                    <button class="btn-deal" id="btnDeal" disabled>Deal</button>
+                </div>
+
+                <!-- Game Action Buttons (visible during play) -->
+                <div class="action-buttons" id="actionButtons" style="display: none;">
+                    <button class="btn-action btn-hit" id="btnHit" disabled>Hit</button>
+                    <button class="btn-action btn-stand" id="btnStand" disabled>Stand</button>
+                    <button class="btn-action btn-double" id="btnDouble" disabled>Double</button>
+                    <button class="btn-action btn-split" id="btnSplit" disabled>Split</button>
+                    <button class="btn-action btn-surrender" id="btnSurrender" disabled>Surrender</button>
+                </div>
+
+                <!-- Next Round Button -->
+                <div class="next-round-controls" id="nextRoundControls" style="display: none;">
+                    <button class="btn-deal" id="btnNewRound">New Round</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MESSAGE OVERLAY
+         ========================================== -->
+    <div class="message-overlay" id="messageOverlay">
+        <div class="message-text" id="messageText"></div>
+    </div>
+
+    <!-- ==========================================
+         MODALS
+         ========================================== -->
+
+    <!-- Insurance Modal -->
+    <div class="modal-backdrop" id="insuranceModal">
+        <div class="modal">
+            <h2 class="modal-title">Insurance?</h2>
+            <p class="modal-content">
+                Dealer shows an Ace. Would you like to take insurance?<br>
+                Insurance costs half your bet and pays 2:1 if dealer has Blackjack.
+            </p>
+            <div class="modal-actions">
+                <button class="btn-action btn-surrender" id="btnNoInsurance">No Thanks</button>
+                <button class="btn-action btn-hit" id="btnTakeInsurance">Take Insurance</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Modal -->
+    <div class="modal-backdrop" id="statsModal">
+        <div class="modal">
+            <h2 class="modal-title">Session Statistics</h2>
+            <div class="modal-content" id="statsContent">
+                <!-- Stats will be populated here -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="btnCloseStats">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal-backdrop" id="helpModal">
+        <div class="modal" style="max-width: 600px;">
+            <h2 class="modal-title">How to Play</h2>
+            <div class="modal-content" style="text-align: left;">
+                <h4 style="color: var(--color-gold); margin-bottom: 0.5rem;">Objective</h4>
+                <p style="margin-bottom: 1rem;">Get closer to 21 than the dealer without going over.</p>
+
+                <h4 style="color: var(--color-gold); margin-bottom: 0.5rem;">Card Values</h4>
+                <p style="margin-bottom: 1rem;">
+                    • Number cards (2-10): Face value<br>
+                    • Face cards (J, Q, K): 10<br>
+                    • Aces: 1 or 11 (whichever is better)
+                </p>
+
+                <h4 style="color: var(--color-gold); margin-bottom: 0.5rem;">Actions</h4>
+                <p style="margin-bottom: 1rem;">
+                    • <strong>Hit:</strong> Take another card<br>
+                    • <strong>Stand:</strong> Keep your hand<br>
+                    • <strong>Double:</strong> Double bet, get one card<br>
+                    • <strong>Split:</strong> Split pairs into two hands<br>
+                    • <strong>Surrender:</strong> Give up half your bet
+                </p>
+
+                <h4 style="color: var(--color-gold); margin-bottom: 0.5rem;">Payouts</h4>
+                <p>
+                    • Blackjack: 3:2 (e.g., $15 on $10 bet)<br>
+                    • Win: 1:1 (e.g., $10 on $10 bet)<br>
+                    • Push (Tie): Bet returned
+                </p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="btnCloseHelp">Got It!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal-backdrop" id="gameOverModal">
+        <div class="modal">
+            <h2 class="modal-title">Game Over</h2>
+            <p class="modal-content" id="gameOverMessage">
+                You've run out of chips! Better luck next time.
+            </p>
+            <div class="modal-actions">
+                <button class="btn-action btn-deal" id="btnPlayAgain">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="audioCardDeal" preload="auto"></audio>
+    <audio id="audioChipPlace" preload="auto"></audio>
+    <audio id="audioWin" preload="auto"></audio>
+    <audio id="audioLose" preload="auto"></audio>
+    <audio id="audioBlackjack" preload="auto"></audio>
+    <audio id="audioShuffle" preload="auto"></audio>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

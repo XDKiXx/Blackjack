@@ -1,0 +1,381 @@
+/* ==========================================
+   CSS-ONLY CARD ASSETS
+   Premium playing card designs using pure CSS
+   ========================================== */
+
+/* Enhanced Card Front Design */
+.card-front {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 50%, #FFFFFF 100%);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+/* Premium border effect */
+.card-front::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+/* Card pattern overlay for texture */
+.card-front::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(45deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.01) 2px,
+            rgba(0, 0, 0, 0.01) 4px);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Suit-specific styling */
+.card-hearts .card-rank,
+.card-hearts .card-suit,
+.card-hearts .card-center-suit {
+    color: #DC2626;
+    text-shadow: 0 1px 2px rgba(220, 38, 38, 0.2);
+}
+
+.card-diamonds .card-rank,
+.card-diamonds .card-suit,
+.card-diamonds .card-center-suit {
+    color: #DC2626;
+    text-shadow: 0 1px 2px rgba(220, 38, 38, 0.2);
+}
+
+.card-clubs .card-rank,
+.card-clubs .card-suit,
+.card-clubs .card-center-suit {
+    color: #1F2937;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.card-spades .card-rank,
+.card-spades .card-suit,
+.card-spades .card-center-suit {
+    color: #1F2937;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Corner styling */
+.card-corner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.card-rank {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.card-suit {
+    font-size: 1rem;
+    margin-top: -2px;
+}
+
+/* Center suit display */
+.card-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+}
+
+/* Face card special styling */
+.card-face .card-center {
+    display: none;
+}
+
+.card-face-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+}
+
+/* King styling */
+.card-king .card-face-image::after {
+    content: '👑';
+    font-size: 2rem;
+}
+
+/* Queen styling */
+.card-queen .card-face-image::after {
+    content: '👸';
+    font-size: 2rem;
+}
+
+/* Jack styling */
+.card-jack .card-face-image::after {
+    content: '🎭';
+    font-size: 2rem;
+}
+
+/* Ace special styling */
+.card-ace .card-center {
+    font-size: 4rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* ==========================================
+   ENHANCED CARD BACK
+   ========================================== */
+.card-back {
+    background:
+        linear-gradient(135deg,
+            #1E3A5F 0%,
+            #0F2744 25%,
+            #1E3A5F 50%,
+            #0F2744 75%,
+            #1E3A5F 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative border */
+.card-back::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 4px;
+    background:
+        /* Diamond pattern */
+        repeating-linear-gradient(45deg,
+            transparent,
+            transparent 8px,
+            rgba(255, 215, 0, 0.05) 8px,
+            rgba(255, 215, 0, 0.05) 16px),
+        repeating-linear-gradient(-45deg,
+            transparent,
+            transparent 8px,
+            rgba(255, 215, 0, 0.05) 8px,
+            rgba(255, 215, 0, 0.05) 16px);
+}
+
+/* Center emblem */
+.card-back::after {
+    content: '♠♥♦♣';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1rem;
+    color: rgba(255, 215, 0, 0.6);
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* Luxury gold corner accents */
+.card-back .corner-accent {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255, 215, 0, 0.4);
+}
+
+.card-back .corner-accent.top-left {
+    top: 6px;
+    left: 6px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.card-back .corner-accent.top-right {
+    top: 6px;
+    right: 6px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.card-back .corner-accent.bottom-left {
+    bottom: 6px;
+    left: 6px;
+    border-right: none;
+    border-top: none;
+}
+
+.card-back .corner-accent.bottom-right {
+    bottom: 6px;
+    right: 6px;
+    border-left: none;
+    border-top: none;
+}
+
+/* ==========================================
+   CHIP ENHANCEMENTS
+   ========================================== */
+.chip {
+    position: relative;
+    background-size: cover;
+    font-weight: 700;
+}
+
+/* Edge pattern simulation */
+.chip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        repeating-conic-gradient(from 0deg,
+            transparent 0deg 15deg,
+            rgba(255, 255, 255, 0.1) 15deg 30deg);
+    pointer-events: none;
+}
+
+/* Inner circle */
+.chip::before {
+    z-index: 1;
+}
+
+/* Specific chip colors with casino patterns */
+.chip-1 {
+    background:
+        radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E5E7EB 100%);
+    color: #374151;
+    border-color: #9CA3AF;
+}
+
+.chip-5 {
+    background:
+        radial-gradient(circle at 30% 30%, #EF4444 0%, #B91C1C 100%);
+    color: white;
+    border-color: #991B1B;
+}
+
+.chip-25 {
+    background:
+        radial-gradient(circle at 30% 30%, #22C55E 0%, #15803D 100%);
+    color: white;
+    border-color: #166534;
+}
+
+.chip-100 {
+    background:
+        radial-gradient(circle at 30% 30%, #374151 0%, #111827 100%);
+    color: white;
+    border-color: #1F2937;
+}
+
+.chip-500 {
+    background:
+        radial-gradient(circle at 30% 30%, #8B5CF6 0%, #6D28D9 100%);
+    color: white;
+    border-color: #5B21B6;
+}
+
+/* ==========================================
+   TOGGLE SWITCH
+   ========================================== */
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-gray-700);
+    transition: 0.3s;
+    border-radius: 26px;
+}
+
+.toggle-slider::before {
+    position: absolute;
+    content: '';
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle input:checked+.toggle-slider {
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+}
+
+.toggle input:checked+.toggle-slider::before {
+    transform: translateX(24px);
+}
+
+/* ==========================================
+   PIPS LAYOUT (for number cards)
+   ========================================== */
+.card-pips {
+    position: absolute;
+    inset: 20px 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    align-items: center;
+    justify-items: center;
+    font-size: 1rem;
+}
+
+.card-pip {
+    line-height: 1;
+}
+
+.card-pip.flipped {
+    transform: rotate(180deg);
+}
+
+/* 2 card pips */
+.card-2 .card-pip:nth-child(1) {
+    grid-area: 1 / 2;
+}
+
+.card-2 .card-pip:nth-child(2) {
+    grid-area: 5 / 2;
+    transform: rotate(180deg);
+}
+
+/* 3 card pips */
+.card-3 .card-pip:nth-child(1) {
+    grid-area: 1 / 2;
+}
+
+.card-3 .card-pip:nth-child(2) {
+    grid-area: 3 / 2;
+}
+
+.card-3 .card-pip:nth-child(3) {
+    grid-area: 5 / 2;
+    transform: rotate(180deg);
+}
+
+/* And so on for other numbers... */
